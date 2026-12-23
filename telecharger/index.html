@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>télécharger une.</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f1ece4; color: #161412; font-family: Georgia, serif; }
+    main { padding: 32px; text-align: center; }
+    a { display: inline-block; margin: 8px; padding: 12px 18px; border: 1px solid currentColor; border-radius: 24px; color: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>télécharger une.</h1>
+    <p>choisis ta boutique si elle ne s’ouvre pas automatiquement.</p>
+    <a href="https://apps.apple.com/fr/app/une/id6788447263">App Store</a>
+    <a href="https://play.google.com/store/apps/details?id=com.une.app">Google Play</a>
+  </main>
+  <script>
+    const ua = navigator.userAgent || '';
+    const links = document.querySelectorAll('main a');
+    if (/android/i.test(ua)) {
+      location.replace(links[1].href);
+    } else if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      location.replace(links[0].href);
+    }
+  </script>
+</body>
+</html>
